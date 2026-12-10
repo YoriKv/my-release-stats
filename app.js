@@ -3,7 +3,7 @@
 // ---- Configuration ---------------------------------------------------------
 
 const OWNER = "YoriKv";
-const REPOS = ["celpix", "shiny-egg", "shiny-mushroom", "mapchar", "dbkai-view", "M1TE2"];
+const REPOS = ["celpix", "shiny-egg", "shiny-mushroom", "mapchar", "shiny-egg-redux", "M1TE2"];
 
 const API = "https://api.github.com";
 const CACHE_KEY = "release-stats-cache-v1";
