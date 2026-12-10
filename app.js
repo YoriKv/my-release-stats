@@ -3,10 +3,11 @@
 // ---- Configuration ---------------------------------------------------------
 
 const OWNER = "YoriKv";
-const REPOS = ["celpix", "shiny-egg", "shiny-mushroom", "mapchar", "shiny-egg-redux", "M1TE2"];
+// Projects are shown in this order.
+const REPOS = ["celpix", "mapchar", "shiny-egg", "shiny-egg-redux", "shiny-mushroom"];
 
 const API = "https://api.github.com";
-const CACHE_KEY = "release-stats-cache-v1";
+const CACHE_KEY = "release-stats-cache-v2";
 const CACHE_MAX_AGE_MS = 10 * 60 * 1000; // reuse data for 10 minutes to stay under the API rate limit
 
 const PLATFORMS = [
@@ -471,7 +472,7 @@ let chartRenderers = [];
 function render(data) {
   const projects = data.projects
     .map(summarize)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    .sort((a, b) => REPOS.indexOf(a.name) - REPOS.indexOf(b.name));
 
   chartRenderers = [];
   renderOverview(projects);
